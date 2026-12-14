@@ -180,14 +180,15 @@ No destino do link, use uma seção com `id="transcricaoVideo"`, um título e pa
 
 O texto “Transcrição do vídeo” sozinho é apenas um título. O elemento `<transcript>` não faz parte do HTML padrão e `<link rel="transcript">` não cria um link visível. Veja o [guia de transcrições do W3C (em inglês)](https://www.w3.org/WAI/media/av/transcripts/).
 
-## Como ocultar conteúdo com `d-none` e `visually-hidden`
+## Como ocultar conteúdo com `d-none`, `visually-hidden` e `aria-hidden`
 
-Essas classes são do Bootstrap. A WCAG 2.2 não exige nenhuma delas. A escolha depende de quem precisa acessar o conteúdo.
+`d-none` e `visually-hidden` são classes do Bootstrap. Já `aria-hidden` é um atributo ARIA. A escolha depende de quem precisa acessar o conteúdo.
 
-| Classe | Aparece na tela? | O leitor de tela consegue ler? |
+| Recurso | Aparece na tela? | O leitor de tela consegue ler? |
 | --- | --- | --- |
 | `d-none` | Não | Não, enquanto o elemento estiver com `display: none`. |
 | `visually-hidden` | Não | Sim. |
+| `aria-hidden="true"` | Sim, se já estiver visível. | Não. |
 
 Use `d-none` para ocultar, por exemplo, uma mensagem de sucesso até que o formulário seja enviado. Use `visually-hidden` para complementar o texto de um link quando o contexto visual já deixa claro o destino.
 
@@ -198,6 +199,23 @@ Use `d-none` para ocultar, por exemplo, uma mensagem de sucesso até que o formu
 Na tela aparece “Saiba mais”. O leitor de tela pode anunciar “Saiba mais sobre os recursos do aplicativo”. Com `d-none` no `<span>`, o complemento também ficaria oculto para o leitor de tela.
 
 Esse exemplo segue a [técnica C7 da WCAG 2.2](https://www.w3.org/WAI/WCAG22/Techniques/css/C7), que ajuda a atender ao critério 2.4.4 (nível A) sobre a finalidade dos links.
+
+### Quando usar `aria-hidden="true"`
+
+O atributo `aria-hidden="true"` oculta um elemento e tudo o que está dentro dele dos leitores de tela, sem alterar a aparência da página. Use-o em elementos decorativos ou que repetem uma informação já disponível em texto.
+
+```html
+<button type="button">
+  <span aria-hidden="true">✕</span>
+  Fechar
+</button>
+```
+
+Na tela, o botão mostra o símbolo ✕ e a palavra “Fechar”. O leitor de tela anuncia o botão pelo nome “Fechar”, sem precisar ler o símbolo.
+
+**Cuidado com o foco do teclado.** Aplique o atributo apenas ao símbolo. Se você colocar `aria-hidden="true"` no botão ou em um elemento que o contém, o botão ainda poderá receber foco pelo teclado e ficar sem identificação para quem usa leitor de tela.
+
+Consulte a [definição de `aria-hidden` na especificação WAI-ARIA do W3C](https://www.w3.org/TR/wai-aria-1.2/#aria-hidden).
 
 ## Ferramentas para verificar a acessibilidade
 
