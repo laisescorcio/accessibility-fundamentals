@@ -139,3 +139,42 @@ O `<nav>` já informa que a região é de navegação. Os nomes “Principal” 
 
 - [1.3.1 — Informações e Relações (nível A)](https://www.w3.org/Translations/WCAG22-pt-BR/#info-and-relationships). A marcação semântica ajuda as tecnologias assistivas a reconhecer a estrutura da página.
 - [2.4.1 — Ignorar Blocos (nível A)](https://www.w3.org/Translations/WCAG22-pt-BR/#bypass-blocks). A navegação por regiões é uma forma de pular blocos repetidos em várias páginas, como o menu do site. Veja a [técnica H101 do W3C (em inglês)](https://www.w3.org/WAI/WCAG22/Techniques/html/H101).
+
+## Contraste entre o texto e o fundo
+
+O contraste indica quanto o texto se destaca do fundo. Um texto cinza-claro sobre um fundo quase branco pode ser difícil de ler, especialmente para pessoas com baixa visão. Quanto maior o primeiro número da relação de contraste, maior a diferença de luminosidade entre as duas cores.
+
+O [critério 1.4.3 da WCAG 2.2 — Contraste mínimo (nível AA)](https://www.w3.org/Translations/WCAG22-pt-BR/#contrast-minimum) define os seguintes valores para o texto da página.
+
+| Tamanho do texto | Contraste mínimo |
+| --- | --- |
+| Normal | **4,5:1** |
+| Grande (a partir de 24 px ou de 18,67 px em negrito) | **3:1** |
+
+### Exemplo do projeto
+
+O parágrafo de abertura usa texto de 20 px sem negrito. Ele entra na categoria de texto normal e precisa atingir **4,5:1**. Veja o que mudou ao escurecer o texto da classe `.text-muted` e manter o fundo `#f8f9fa`.
+
+| Cor do texto | Contraste aproximado | Resultado no nível AA |
+| --- | --- | --- |
+| Antes — `#6c757d` | 4,45:1 | Reprovado |
+| Depois — `#51585d` | 6,86:1 | Aprovado |
+
+Mesmo perto do mínimo, 4,45:1 ainda fica abaixo de 4,5:1. Não arredonde o resultado para decidir se ele passa.
+
+## Ferramentas para verificar a acessibilidade
+
+### Site
+
+No [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/), informe a cor do texto em **Foreground Color** e a do fundo em **Background Color**. Para repetir o exemplo, mantenha o fundo `#f8f9fa` e teste as duas cores da tabela. Confira o resultado de **WCAG AA** em **Normal Text**. *Pass* indica aprovação e *Fail* indica que o contraste ficou abaixo do mínimo.
+
+### Extensões para o Chrome
+
+| Ferramenta | Quando usar |
+| --- | --- |
+| [WCAG Color contrast checker](https://chromewebstore.google.com/detail/wcag-color-contrast-check/plnahcmalebffmaghcpcmpaciebdhgdf) | Para localizar textos com contraste insuficiente na página. |
+| [WAVE Evaluation Tool](https://chromewebstore.google.com/detail/wave-evaluation-tool/jbbplnpkjmmeebjpijfedlgcdilocofh) | Para visualizar erros e alertas junto aos elementos da página e revisar a hierarquia de títulos. |
+| [axe DevTools - Web Accessibility Testing](https://chromewebstore.google.com/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd) | Para executar testes automáticos no DevTools, localizar o HTML afetado e consultar sugestões de correção. |
+| [Colour Contrast Checker](https://chromewebstore.google.com/detail/colour-contrast-checker/nmmjeclfkgjdomacpcflgdkgpphpmnfe) | Para selecionar duas cores diretamente na página e comparar o contraste entre elas. |
+
+Ao comparar os resultados com os de uma aula, confira a versão da ferramenta e as regras ativadas. Complete a avaliação navegando pela página com o teclado e com um leitor de tela.
