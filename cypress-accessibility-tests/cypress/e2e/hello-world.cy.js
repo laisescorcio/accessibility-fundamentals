@@ -17,6 +17,7 @@ describe("Contexto Cypress básico", () => {
       cy.get("h1").should("be.visible");
     });
 
+    // it.only: acontece apenas esse teste
     it.only("Contém Main", () => {
       cy.visit(
         "https://www.w3schools.com/w3css/tryw3css_templates_gourmet_catering.htm",
