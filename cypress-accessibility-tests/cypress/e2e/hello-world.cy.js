@@ -33,5 +33,11 @@ describe("Contexto Cypress básico", () => {
       injectAxe();
       cy.checkA11y();
     });
+    it("Validação total de acessibilidade", () => {
+      cy.visit(
+        "https://www.w3schools.com/w3css/tryw3css_templates_gourmet_catering.htm",
+      );
+      cy.pageAccessibility();
+    });
   });
 });
