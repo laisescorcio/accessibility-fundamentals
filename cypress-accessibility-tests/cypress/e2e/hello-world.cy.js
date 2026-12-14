@@ -1,3 +1,5 @@
+import { injectAxe, checkA11y } from "cypress-axe";
+
 describe("Contexto Cypress básico", () => {
   // Contexto
   context("Contexto 1", () => {
@@ -17,12 +19,19 @@ describe("Contexto Cypress básico", () => {
       cy.get("h1").should("be.visible");
     });
 
-    // it.only: acontece apenas esse teste
-    it.only("Contém Main", () => {
+    it("Contém Main", () => {
       cy.visit(
         "https://www.w3schools.com/w3css/tryw3css_templates_gourmet_catering.htm",
       );
       cy.get("main").should("be.visible");
+    });
+
+    it("Validação total de acessibilidade", () => {
+      cy.visit(
+        "https://www.w3schools.com/w3css/tryw3css_templates_gourmet_catering.htm",
+      );
+      injectAxe();
+      cy.checkA11y();
     });
   });
 });
