@@ -16,5 +16,12 @@ describe("Contexto Cypress básico", () => {
       );
       cy.get("h1").should("be.visible");
     });
+
+    it.only("Contém Main", () => {
+      cy.visit(
+        "https://www.w3schools.com/w3css/tryw3css_templates_gourmet_catering.htm",
+      );
+      cy.get("main").should("be.visible");
+    });
   });
 });
