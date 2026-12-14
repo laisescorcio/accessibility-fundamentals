@@ -162,6 +162,43 @@ O parágrafo de abertura usa texto de 20 px sem negrito. Ele entra na categoria 
 
 Mesmo perto do mínimo, 4,45:1 ainda fica abaixo de 4,5:1. Não arredonde o resultado para decidir se ele passa.
 
+## Transcrição descritiva de vídeos sem áudio
+
+Uma transcrição descritiva conta em texto o que acontece no vídeo. Mesmo sem falas, um vídeo pode transmitir informações importantes por meio de imagens, movimentos e textos na tela.
+
+O [critério 1.2.1 da WCAG 2.2 (nível A)](https://www.w3.org/Translations/WCAG22-pt-BR/#audio-only-and-video-only-prerecorded) permite oferecer uma descrição em texto ou uma faixa de áudio que transmita as mesmas informações do vídeo pré-gravado sem áudio. Há uma exceção quando o vídeo já é uma alternativa a um texto da página e está claramente identificado como tal.
+
+### Exemplo do projeto
+
+Os dois elementos `<video>` exibem o mesmo arquivo sem áudio, `demo-screen.mp4`. Por isso, ambos podem apontar para uma única descrição. Coloque um link visível perto de cada vídeo.
+
+```html
+<a href="#transcricaoVideo">Ler a descrição do vídeo</a>
+```
+
+No destino do link, use uma seção com `id="transcricaoVideo"`, um título e parágrafos. Descreva, na ordem em que aparecem, as ações, as mudanças na tela e os textos necessários para entender a demonstração.
+
+O texto “Transcrição do vídeo” sozinho é apenas um título. O elemento `<transcript>` não faz parte do HTML padrão e `<link rel="transcript">` não cria um link visível. Veja o [guia de transcrições do W3C (em inglês)](https://www.w3.org/WAI/media/av/transcripts/).
+
+## Como ocultar conteúdo com `d-none` e `visually-hidden`
+
+Essas classes são do Bootstrap. A WCAG 2.2 não exige nenhuma delas. A escolha depende de quem precisa acessar o conteúdo.
+
+| Classe | Aparece na tela? | O leitor de tela consegue ler? |
+| --- | --- | --- |
+| `d-none` | Não | Não, enquanto o elemento estiver com `display: none`. |
+| `visually-hidden` | Não | Sim. |
+
+Use `d-none` para ocultar, por exemplo, uma mensagem de sucesso até que o formulário seja enviado. Use `visually-hidden` para complementar o texto de um link quando o contexto visual já deixa claro o destino.
+
+```html
+<a href="#recursos">Saiba mais<span class="visually-hidden"> sobre os recursos do aplicativo</span></a>
+```
+
+Na tela aparece “Saiba mais”. O leitor de tela pode anunciar “Saiba mais sobre os recursos do aplicativo”. Com `d-none` no `<span>`, o complemento também ficaria oculto para o leitor de tela.
+
+Esse exemplo segue a [técnica C7 da WCAG 2.2](https://www.w3.org/WAI/WCAG22/Techniques/css/C7), que ajuda a atender ao critério 2.4.4 (nível A) sobre a finalidade dos links.
+
 ## Ferramentas para verificar a acessibilidade
 
 ### Site
