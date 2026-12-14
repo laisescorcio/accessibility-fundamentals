@@ -1,15 +1,20 @@
 describe("Contexto Cypress básico", () => {
   // Contexto
   context("Contexto 1", () => {
-    it("Navegação de Página", () => {
+    it("Imagens possuem atributo alt", () => {
       cy.visit(
         "https://www.w3schools.com/w3css/tryw3css_templates_gourmet_catering.htm",
       );
       cy.get("img").then((image) => {
         expect(image).have.attr("alt");
       });
+    });
 
-      // Texto alternativo
+    it("Contém H1", () => {
+      cy.visit(
+        "https://www.w3schools.com/w3css/tryw3css_templates_gourmet_catering.htm",
+      );
+      cy.get("h1").should("be.visible");
     });
   });
 });
